@@ -1,9 +1,9 @@
-# cli.py
+
 from topology import get_initial_topology
 from simulator import generate_traffic_batch
 from analyzer import scan_vulnerabilities, analyze_and_defend
 
-# Понятные подписи статусов для вывода в терминал
+
 STATUS_LABELS = {
     "healthy": "[OK] Норма",
     "under_attack": "[!!] ПОД АТАКОЙ",
@@ -14,7 +14,7 @@ STATUS_LABELS = {
 
 
 def print_report(result, vulns):
-    """Аккуратно выводит результаты моделирования в консоль."""
+    """Выводит результаты моделирования в консоль."""
     topo = result["topology"]
     metrics = result["metrics"]
     anomalies = result["anomalies"]
