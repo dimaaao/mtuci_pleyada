@@ -23,7 +23,7 @@ def generate_traffic_batch(
         ("Маршрутизатор_ядра", "Сервер_управления", 443, "ЦОД"),
     ]
 
-    # 1. Генерируем штатный трафик
+    #  Штатный трафик
     for i in range(steps):
         ts = (base_time + timedelta(seconds=i)).strftime("%H:%M:%S")
         src, dst, port, zone = random.choice(normal_flows)
@@ -39,7 +39,7 @@ def generate_traffic_batch(
             "attack_type": "none"
         })
 
-    # 2. Генерируем ровно attack_count атак выбранного типа
+    # Генерируем ровно attack_count атак выбранного типа
     if scenario in ("ddos", "unauthorized_access"):
         for j in range(attack_count):
             ts = (base_time + timedelta(seconds=j % max(steps, 1))).strftime("%H:%M:%S")
